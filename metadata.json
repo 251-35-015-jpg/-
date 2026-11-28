@@ -1,0 +1,6 @@
+{
+  "name": "বন্ধুমেলা",
+  "description": "বন্ধুদের সাথে, জীবনের গল্প — বাংলাদেশি ব্যবহারকারীদের জন্য আধুনিক বাংলা সামাজিক যোগাযোগ মাধ্যম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

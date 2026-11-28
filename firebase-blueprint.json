@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public social profile for a Bondhumela user (PII isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Display name (1-60 chars)" },
+        "username": { "type": "string", "description": "Unique handle (3-30 chars)" },
+        "usernameLower": { "type": "string", "description": "Lowercase handle for indexed search" },
+        "fullNameLower": { "type": "string", "description": "Lowercase name for indexed search" },
+        "bio": { "type": "string", "description": "Short Bangla/English bio (0-200 chars)" },
+        "photoData": { "type": "string", "description": "Profile avatar URL or compressed JPEG data URI" },
+        "coverData": { "type": "string", "description": "Profile cover URL or compressed JPEG data URI" },
+        "followersCount": { "type": "integer", "description": "Follower count" },
+        "followingCount": { "type": "integer", "description": "Following count" },
+        "postsCount": { "type": "integer", "description": "Published post count" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"], "description": "Account moderation state" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "fullName", "username", "usernameLower", "fullNameLower", "followersCount", "followingCount", "postsCount", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only PII and personal settings for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "profileVisibility": { "type": "string", "enum": ["public", "followers"] },
+        "darkMode": { "type": "boolean" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFollows": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "profileVisibility", "darkMode", "notifyLikes", "notifyComments", "notifyFollows", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social feed post supporting Bangla text, compressed photos, Reels, videos, interest groups, and local events.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorPhotoData": { "type": "string" },
+        "content": { "type": "string" },
+        "imageData": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "videoThumbnailData": { "type": "string" },
+        "videoDurationSec": { "type": "integer" },
+        "category": { "type": "string", "enum": ["general", "reel", "video", "group", "event"] },
+        "groupName": { "type": "string" },
+        "eventLocation": { "type": "string" },
+        "eventTimeText": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "removed"] },
+        "likeCount": { "type": "integer" },
+        "loveCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "content", "category", "visibility", "likeCount", "loveCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "Single active reaction (like or love) per user per post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "reactionType": { "type": "string", "enum": ["like", "love"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "reactionType", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a social post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorPhotoData": { "type": "string" },
+        "text": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorUsername", "text", "status", "createdAt", "updatedAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Directional follower relationship keyed by followerId_followingId.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "followerName": { "type": "string" },
+        "followerUsername": { "type": "string" },
+        "followerPhotoData": { "type": "string" },
+        "followingName": { "type": "string" },
+        "followingUsername": { "type": "string" },
+        "followingPhotoData": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "followerName", "followerUsername", "followingName", "followingUsername", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification for likes, loves, comments, and follows.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorPhotoData": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "love", "comment", "follow"] },
+        "postId": { "type": "string" },
+        "message": { "type": "string" },
+        "readState": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "message", "readState", "createdAt"]
+    },
+    "Block": {
+      "title": "Block",
+      "description": "User block record keyed by blockerId_blockedId.",
+      "type": "object",
+      "properties": {
+        "blockerId": { "type": "string" },
+        "blockedId": { "type": "string" },
+        "blockedName": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerId", "blockedId", "blockedName", "blockedUsername", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report for a post, comment, or user account.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["post", "user", "comment"] },
+        "targetId": { "type": "string" },
+        "targetOwnerId": { "type": "string" },
+        "targetPreview": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "ignored"] },
+        "reviewedBy": { "type": "string" },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "targetOwnerId", "targetPreview", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform notice published by admins for the home feed.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "authorId", "published", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit log for privileged admin actions.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "adminEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public social profiles"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Owner-isolated PII and personal app preferences"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Community posts, group discussions, and local events"
+    },
+    "/posts/{postId}/reactions/{userId}": {
+      "schema": { "$ref": "#/entities/Reaction" },
+      "description": "Per-user reactions on posts"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on posts"
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/Follow" },
+      "description": "Follower/following graph"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User activity notifications"
+    },
+    "/blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/Block" },
+      "description": "User block relationships"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Content and account moderation reports"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Admin announcements shown in home feed"
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable administrative audit logs"
+    }
+  }
+}

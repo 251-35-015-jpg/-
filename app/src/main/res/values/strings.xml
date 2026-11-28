@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">বন্ধুমেলা</string>
+    <string name="app_english_name">Bondhumela</string>
+    <string name="app_tagline">বন্ধুদের সাথে, জীবনের গল্প।</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_search">সার্চ</string>
+    <string name="nav_create_post">পোস্ট করুন</string>
+    <string name="nav_notifications">নোটিফিকেশন</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="auth_google_signin_btn">গুগল দিয়ে সাইন ইন করুন</string>
+    <string name="auth_google_register_btn">গুগল দিয়ে নিবন্ধন করুন</string>
+    <string name="auth_tab_login">লগইন</string>
+    <string name="auth_tab_register">নিবন্ধন</string>
+    <string name="auth_welcome_title">বন্ধুমেলায় স্বাগতম</string>
+    <string name="auth_welcome_subtitle">বন্ধুদের সাথে, জীবনের গল্প। বাংলাদেশের মানুষের জন্য নিরাপদ ও বন্ধুত্বপূর্ণ সামাজিক যোগাযোগ মাধ্যম।</string>
+    <string name="error_generic">কিছু একটা সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="ad_badge_label">বিজ্ঞাপন • AdMob টেস্ট প্লেসমেন্ট</string>
+</resources>
